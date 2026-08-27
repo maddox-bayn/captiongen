@@ -99,8 +99,13 @@ func generateCaptions(topic, tone string) (string, error) {
 		)
 	}
 
+	model := os.Getenv("GROQ_MODEL")
+	if model == "" {
+		model = "openai/gpt-oss-120b" // override with GROQ_MODEL if this gets deprecated
+	}
+
 	reqBody := chatRequest{
-		Model: "llama-3.3-70b-versatile",
+		Model: model,
 		Messages: []message{
 			{Role: "user", Content: prompt},
 		},
@@ -152,7 +157,10 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-
+	http.Handle("/static/", http.StripPrefix(
+		"/static/",
+		http.FileServer(http.Dir("static")),
+	))
 	http.HandleFunc("/", indexHandler)
 
 	log.Printf("listening on :%s", port)

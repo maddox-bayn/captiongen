@@ -1,0 +1,429 @@
+/* =========================
+   Design Tokens
+   ========================= */
+
+:root {
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --surface-muted: #f1f3f8;
+
+    --text: #171923;
+    --text-muted: #667085;
+
+    --border: #e4e7ec;
+
+    --primary: #635bff;
+    --primary-hover: #5148e5;
+    --primary-light: #eeecff;
+
+    --danger: #b42318;
+    --danger-bg: #fef3f2;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --shadow-md:
+        0 12px 30px rgba(16, 24, 40, 0.08);
+
+    --max-width: 680px;
+}
+
+
+/* =========================
+   Reset
+   ========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at top,
+            #f0efff 0,
+            var(--bg) 40%
+        );
+
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* =========================
+   Page Layout
+   ========================= */
+
+.page {
+    width: 100%;
+    max-width: var(--max-width);
+
+    margin: 0 auto;
+
+    padding: 64px 20px 40px;
+}
+
+
+/* =========================
+   Header
+   ========================= */
+
+.header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+    margin-bottom: 16px;
+
+    border: 1px solid #ddd9ff;
+    border-radius: 999px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.header h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    line-height: 1.15;
+
+    letter-spacing: -0.04em;
+}
+
+.header p {
+    max-width: 520px;
+
+    margin: 12px auto 0;
+
+    color: var(--text-muted);
+
+    font-size: 1rem;
+}
+
+
+/* =========================
+   Main Card
+   ========================= */
+
+.card {
+    padding: 28px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================
+   Error
+   ========================= */
+
+.error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding: 14px 16px;
+
+    border: 1px solid #fecdca;
+    border-radius: var(--radius-md);
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
+    font-size: 0.92rem;
+}
+
+.error-icon {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--danger);
+    color: white;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* =========================
+   Form
+   ========================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.hint {
+    color: var(--text-muted);
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================
+   Inputs
+   ========================= */
+
+input,
+select {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    background: var(--surface);
+    color: var(--text);
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #98a2b3;
+}
+
+input:hover,
+select:hover {
+    border-color: #c8ccd5;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(99, 91, 255, 0.12);
+}
+
+
+/* =========================
+   Submit Button
+   ========================= */
+
+.submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border: 0;
+    border-radius: var(--radius-md);
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+    background: var(--primary-hover);
+
+    box-shadow:
+        0 8px 20px rgba(99, 91, 255, 0.25);
+}
+
+.submit-button:active {
+    transform: translateY(1px);
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid rgba(99, 91, 255, 0.3);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   Result
+   ========================= */
+
+.result-section {
+    margin-top: 28px;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.result-header h2 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.result-label {
+    color: var(--primary);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.result {
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    background: var(--surface-muted);
+
+    color: var(--text);
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   Footer
+   ========================= */
+
+footer {
+    margin-top: 28px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+
+    font-size: 0.78rem;
+}
+
+footer span {
+    color: #98a2b3;
+}
+
+
+/* =========================
+   Responsive Design
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding-top: 36px;
+    }
+
+    .card {
+        padding: 20px;
+
+        border-radius: var(--radius-md);
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .header p {
+        font-size: 0.92rem;
+    }
+}
+
+
+/* =========================
+   Reduced Motion
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
