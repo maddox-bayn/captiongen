@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Caption Generator</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 620px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+    p.sub { color: #666; margin-top: 0; }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input, select {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      background: #222;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #444; }
+    .error {
+      background: #fdecea;
+      color: #b3261e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .result {
+      background: #f4f4f5;
+      padding: 18px 20px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      margin-top: 16px;
+    }
+    footer { margin-top: 40px; font-size: 0.8rem; color: #999; }
+  </style>
+</head>
+<body>
+  <h1>AI Caption Generator</h1>
+  <p class="sub">Type a topic, pick a tone, get three ready-to-post captions.</p>
+
+  {{if .Error}}
+    <div class="error">{{.Error}}</div>
+  {{end}}
+
+  <form method="POST" action="/">
+    <div>
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" name="topic" placeholder="e.g. rainy Sunday coffee run" value="{{.Topic}}" required>
+    </div>
+    <div>
+      <label for="tone">Tone (optional)</label>
+      <select id="tone" name="tone">
+        <option value="" {{if eq .Tone ""}}selected{{end}}>Any</option>
+        <option value="funny" {{if eq .Tone "funny"}}selected{{end}}>Funny</option>
+        <option value="inspirational" {{if eq .Tone "inspirational"}}selected{{end}}>Inspirational</option>
+        <option value="professional" {{if eq .Tone "professional"}}selected{{end}}>Professional</option>
+        <option value="sarcastic" {{if eq .Tone "sarcastic"}}selected{{end}}>Sarcastic</option>
+      </select>
+    </div>
+    <button type="submit">Generate captions</button>
+  </form>
+
+  {{if .Result}}
+    <div class="result">{{.Result}}</div>
+  {{end}}
+
+  <footer>Built in Go (net/http + html/template) &middot; captions generated via LLM API</footer>
+</body>
+</html>

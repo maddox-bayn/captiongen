@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ai-caption-generator
+    runtime: go
+    buildCommand: go build -o app .
+    startCommand: ./app
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
